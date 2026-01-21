@@ -1,6 +1,7 @@
 import React from 'react';
 import {Box, Text} from 'ink';
 import type {Message, Thread} from '../../types/instagram.js';
+import {fixRtlText} from '../../utils/bidi.js';
 
 type ThreadItemProperties = {
 	readonly thread: Thread;
@@ -92,7 +93,7 @@ export default function ThreadItem({thread, isSelected}: ThreadItemProperties) {
 			{lastMessageText && (
 				<Box>
 					<Text dimColor wrap="truncate">
-						{lastMessageText.replaceAll(/[\n\r]+/g, ' ')}
+						{fixRtlText(lastMessageText.replaceAll(/[\n\r]+/g, ' '))}
 					</Text>
 				</Box>
 			)}

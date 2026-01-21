@@ -4,6 +4,7 @@ import open from 'open';
 import {type ImageProtocolName} from 'ink-picture';
 import {type Post, type MediaCandidate} from '../../types/instagram.js';
 import {createContextualLogger} from '../../utils/logger.js';
+import {fixRtlText} from '../../utils/bidi.js';
 import MediaPane from './media-pane.js';
 import FullScreen from './full-screen.js';
 
@@ -134,7 +135,11 @@ export default function SinglePostView({post, protocol, onClose}: Properties) {
 								</Text>
 							)}
 						</Box>
-						<Text wrap="wrap">{post.caption?.text ?? 'No caption'}</Text>
+						<Text wrap="wrap">
+							{post.caption?.text
+								? fixRtlText(post.caption.text)
+								: 'No caption'}
+						</Text>
 
 						<Box flexDirection="row" marginTop={1}>
 							<Text>♡ {post.like_count} </Text>

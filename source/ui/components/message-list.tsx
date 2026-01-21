@@ -3,6 +3,7 @@ import {Box, Text} from 'ink';
 import Image from 'ink-picture';
 import type {Message, Thread} from '../../types/instagram.js';
 import {useImageProtocol} from '../hooks/use-image-protocol.js';
+import {fixRtlText} from '../../utils/bidi.js';
 
 type MessageListProperties = {
 	readonly messages: Message[];
@@ -44,7 +45,7 @@ export default function MessageList({
 	const renderMessageContent = (message: Message) => {
 		switch (message.itemType) {
 			case 'text': {
-				return <Text>{message.text}</Text>;
+				return <Text>{fixRtlText(message.text)}</Text>;
 			}
 
 			case 'media': {
@@ -101,14 +102,16 @@ export default function MessageList({
 			case 'link': {
 				return (
 					<Text>
-						{message.link.text}
+						{fixRtlText(message.link.text)}
 						<Text color="gray"> ({message.link.url})</Text>
 					</Text>
 				);
 			}
 
 			default: {
-				return <Text dimColor>{(message as any).text}</Text>;
+				return (
+					<Text dimColor>{fixRtlText(String((message as any).text))}</Text>
+				);
 			}
 		}
 	};
@@ -168,7 +171,9 @@ export default function MessageList({
 										</Text>
 										<Text dimColor>
 											{message.repliedTo.itemType === 'text'
-												? `"${message.repliedTo.text?.slice(0, 40) ?? ''}${
+												? `"${fixRtlText(
+														message.repliedTo.text?.slice(0, 40) ?? '',
+													)}${
 														message.repliedTo.text &&
 														message.repliedTo.text.length > 40
 															? '...'
