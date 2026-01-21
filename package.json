@@ -46,6 +46,7 @@
 	],
 	"dependencies": {
 		"@inkjs/ui": "^2.0.0",
+		"bidi-js": "^1.0.3",
 		"debug": "^4.4.3",
 		"emoji-name-map": "^2.0.3",
 		"file-type": "^21.0.0",

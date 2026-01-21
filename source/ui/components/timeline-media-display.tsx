@@ -2,6 +2,7 @@ import React from 'react';
 import {Box, Text} from 'ink';
 import Image, {type ImageProtocolName} from 'ink-picture';
 import {type FeedInstance} from '../../types/instagram.js';
+import {fixRtlText} from '../../utils/bidi.js';
 
 type Properties = {
 	readonly feed: FeedInstance;
@@ -42,7 +43,9 @@ export default function TimelineMediaDisplay({feed, protocol}: Properties) {
 						<Text color="yellow">⏳ No media available...</Text>
 					)}
 					<Text>{'\n'}</Text>
-					<Text wrap="wrap">{item.caption?.text ?? 'No caption'}</Text>
+					<Text wrap="wrap">
+						{item.caption?.text ? fixRtlText(item.caption.text) : 'No caption'}
+					</Text>
 					<Text>{'\n'}</Text>
 					<Box flexDirection="row">
 						<Text>
